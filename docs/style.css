@@ -1,0 +1,83 @@
+body {
+
+font-family:
+Arial,
+"Microsoft JhengHei",
+sans-serif;
+
+margin:0;
+
+padding:20px;
+
+background:#f5f5f5;
+
+}
+
+
+
+h1 {
+
+text-align:center;
+
+}
+
+
+
+#question,
+#options,
+#result {
+
+background:white;
+
+padding:20px;
+
+margin:15px auto;
+
+max-width:700px;
+
+border-radius:10px;
+
+box-shadow:
+0 2px 8px rgba(0,0,0,0.1);
+
+}
+
+
+
+button {
+
+width:100%;
+
+padding:15px;
+
+margin:8px 0;
+
+font-size:16px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover {
+
+opacity:0.8;
+
+}
+
+
+
+.version {
+
+text-align:center;
+
+color:#666;
+
+font-size:14px;
+
+}

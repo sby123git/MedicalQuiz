@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+選擇模式
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<h1>
+選擇測驗模式
+</h1>
+
+
+<div id="mode">
+
+</div>
+
+
+
+<script>
+
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+
+const bank =
+params.get("bank");
+
+
+
+let html = "";
+
+
+let modes=[
+
+{
+name:"隨機10題",
+num:10
+},
+
+{
+name:"隨機50題",
+num:50
+},
+
+{
+name:"全部題目",
+num:0
+}
+
+];
+
+
+
+modes.forEach(
+mode=>{
+
+
+html+=`
+
+<div class="bank">
+
+<a href="quiz.html?bank=${bank}&num=${mode.num}">
+
+${mode.name}
+
+</a>
+
+</div>
+
+`;
+
+});
+
+
+document.getElementById(
+"mode"
+).innerHTML=html;
+
+
+</script>
+
+
+</body>
+
+</html>
