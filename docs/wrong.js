@@ -19,7 +19,7 @@ let currentBank = "";
 
 // 載入題庫列表
 fetch(
-    "../question_bank/index.json"
+    "question_bank/index.json"
 )
 
 .then(
@@ -135,7 +135,7 @@ function loadWrong(){
 
 
     fetch(
-        "../question_bank/"+currentBank
+        "question_bank/"+currentBank
     )
 
     .then(

@@ -74,7 +74,7 @@ params.get("num")
 
 
 fetch(
-"../question_bank/"+bank
+"question_bank/"+bank
 )
 
 .then(
