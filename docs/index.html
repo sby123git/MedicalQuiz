@@ -1,112 +1,95 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="zh-Hant">
 
 <head>
 
 <meta charset="UTF-8">
 
-<title>
-Medical Quiz
-</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<p class="version">
-
-Version 1.0
-
-</p>
-
+<title>Medical Quiz</title>
 
 <link rel="stylesheet" href="style.css">
 
 </head>
 
-
 <body>
 
+<div class="container">
 
-<h1>
-醫學題庫測驗
-</h1>
+    <header>
 
+        <h1>📚 醫學題庫測驗</h1>
 
-<h2>
-選擇題庫
-</h2>
+        <div class="version">
+            Version 1.0
+        </div>
 
+    </header>
 
-<div id="bank-list">
+    <div class="top-menu">
 
-載入中...
+        <a class="menu-btn wrong-btn" href="wrong.html">
+            📕 錯題複習
+        </a>
+
+    </div>
+
+    <section class="card">
+
+        <h2>選擇題庫</h2>
+
+        <div id="bank-list">
+
+            <div class="loading">
+                載入中...
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
-
-
 
 <script>
 
+fetch("question_bank/index.json")
 
-fetch(
-"question_bank/index.json"
-)
+.then(response => response.json())
 
-.then(
-response => response.json()
-)
+.then(banks => {
 
-.then(
-banks => {
+    let html = "";
 
+    banks.forEach(bank => {
 
-let html="";
+        html += `
 
+        <a class="bank-card" href="mode.html?bank=${bank.file}">
 
-banks.forEach(
-bank => {
+            <div class="bank-title">
 
+                📘 ${bank.name}
 
-html += `
+            </div>
 
-<div class="bank">
+            <div class="bank-count">
 
+                ${bank.count} 題
 
-<a href="wrong.html">
+            </div>
 
-📕 錯題複習
+        </a>
 
-</a>
+        `;
 
-</div>
+    });
 
-<a href="mode.html?bank=${bank.file}">
-
-${bank.name}
-
-(${bank.count}題)
-
-</a>
-
-
-</div>
-
-`;
-
+    document.getElementById("bank-list").innerHTML = html;
 
 });
 
-
-document.getElementById(
-"bank-list"
-).innerHTML=html;
-
-
-}
-
-);
-
-
 </script>
-
 
 </body>
 
